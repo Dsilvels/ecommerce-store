@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Your Shopping Cart{% endblock %}
+
+{% block content %}
+
+<h2>Your Shopping Cart</h2>
+
+{# Checks if there are items in the cart #}
+{% if cart|length > 0 %}
+
+{# Creates a table for the shopping cart #}
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Remove</th>
+            <th>Unit Price</th>
+            <th>Total Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {# Goes through each item in the cart #}
+        {% for item in items %}
+            {% with product=item.product %}
+                <tr>
+                    <td>
+                        {# Shows the product picture #}
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 width="50"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            No Image
+                        {% endif %}
+                    </td>
+
+                    {# Shows the product name and link #}
+                    <td>
+                        <a href="{{ product.get_absolute_url }}">
+                            {{ product.name }}
+                        </a>
+                    </td>
+
+                    {# Lets customers change the quantity #}
+                    <td>
+                        <form action="{% url 'cart:cart_add' product.id %}"
+                              method="post">
+                            {% csrf_token %}
+                            {{ item.update_quantity_form.quantity }}
+                            {{ item.update_quantity_form.override }}
+                            <input type="submit" value="Update">
+                        </form>
+                    </td>
+
+                    {# Lets customers remove an item #}
+                    <td>
+                        <form action="{% url 'cart:cart_remove' product.id %}"
+                              method="post">
+                            {% csrf_token %}
+                            <input type="submit" value="Remove">
+                        </form>
+                    </td>
+
+                    {# Shows the price and total for each item #}
+                    <td>${{ item.price }}</td>
+                    <td>${{ item.total_price }}</td>
+                </tr>
+            {% endwith %}
+        {% endfor %}
+
+        {# Shows the total price of the entire cart #}
+        <tr>
+            <td colspan="5"><strong>Total</strong></td>
+            <td>${{ cart.get_total_price }}</td>
+        </tr>
+    </tbody>
+</table>
+
+{# Lets customers keep shopping or check out #}
+<p>
+    <a href="{% url 'shop:product_list' %}">
+        Continue Shopping
+    </a>
+
+    <a href="{% url 'orders:order_create' %}">
+        Checkout
+    </a>
+</p>
+
+{% else %}
+
+{# Shows a message when the cart is empty #}
+<p>Your shopping cart is empty.</p>
+
+<a href="{% url 'shop:product_list' %}">
+    Browse Products
+</a>
+
+{% endif %}
+
+{% endblock %}

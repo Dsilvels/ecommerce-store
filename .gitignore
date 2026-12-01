@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# E-commerce project files
+media/
+.venv-1/
+.vscode/

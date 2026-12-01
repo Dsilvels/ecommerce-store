@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+
+{# Thanks the customer for placing an order #}
+<h2>Thank You for Your Order!</h2>
+
+<p>Your order has been successfully placed.</p>
+
+{# Shows the customer's order number #}
+<p>Your order number is <strong>{{ order.id }}</strong>.</p>
+
+{# Takes the customer back to the shopping page #}
+<a href="{% url 'shop:product_list' %}">
+    Return to Shop
+</a>
+
+{% endblock %}

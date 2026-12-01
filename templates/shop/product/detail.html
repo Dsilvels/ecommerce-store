@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{# Uses the product name as the page title #}
+{% block title %}
+    {{ product.name }}
+{% endblock %}
+
+{% block content %}
+
+{# Shows the product name #}
+<h2>{{ product.name }}</h2>
+
+{# Shows what category the product belongs to #}
+<p>
+    Category:
+    <a href="{{ product.category.get_absolute_url }}">
+        {{ product.category.name }}
+    </a>
+</p>
+
+{# Shows the product picture if it has one #}
+{% if product.image %}
+    <img src="{{ product.image.url }}"
+         alt="{{ product.name }}"
+         width="200">
+{% endif %}
+
+{# Shows the price of the product #}
+<p>Price: ${{ product.price }}</p>
+
+{# Lets customers add the product to their cart #}
+<form action="{% url 'cart:cart_add' product.id %}" method="post">
+    {% csrf_token %}
+    {{ cart_product_form.as_p }}
+    <input type="submit" value="Add to Cart">
+</form>
+
+<hr>
+
+{# Shows the product description #}
+{{ product.description|linebreaks }}
+
+{% endblock %}

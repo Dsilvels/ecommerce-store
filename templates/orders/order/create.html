@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+{# Shows what the customer is ordering #}
+<h3>Your Order Summary</h3>
+
+<ul>
+    {# Shows each item, quantity, and price #}
+    {% for item in cart %}
+        <li>
+            {{ item.quantity }} x {{ item.product.name }}
+            — ${{ item.total_price }}
+        </li>
+    {% endfor %}
+</ul>
+
+{# Shows the total cost of the order #}
+<p><strong>Total: ${{ cart.get_total_price }}</strong></p>
+
+<hr>
+
+<h3>Shipping Details</h3>
+
+{# Lets customers enter their shipping information #}
+<form method="post" action=".">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {# Button to place the order #}
+    <button type="submit">Place Order</button>
+</form>
+
+{% endblock %}

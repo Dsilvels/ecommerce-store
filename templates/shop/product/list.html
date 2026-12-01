@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{# Sets the page title based on the category #}
+{% block title %}
+    {% if category %}
+        {{ category.name }}
+    {% else %}
+        Products
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{# Shows the clothing categories #}
+<h2>Categories</h2>
+
+<ul>
+    <li>
+        <a href="{% url 'shop:product_list' %}">
+            All Products
+        </a>
+    </li>
+
+    {# Creates a link for each category #}
+    {% for c in categories %}
+        <li>
+            <a href="{{ c.get_absolute_url }}">
+                {{ c.name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+{# Shows the name of the selected category #}
+<h2>
+    {% if category %}
+        {{ category.name }}
+    {% else %}
+        All Products
+    {% endif %}
+</h2>
+
+<ul>
+    {# Goes through all the available products #}
+    {% for product in products %}
+        <li>
+            {# Shows the product picture if it has one #}
+            {% if product.image %}
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}"
+                     width="100">
+                <br>
+            {% endif %}
+
+            {# Shows the product name, link, and price #}
+            <a href="{{ product.get_absolute_url }}">
+                {{ product.name }}
+            </a>
+            — ${{ product.price }}
+        </li>
+    {% empty %}
+        {# Shows a message if there are no products #}
+        <li>No products found in this category.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

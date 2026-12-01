@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+    {# Sets the title of each page #}
+    <title>{% block title %}Clothing Store{% endblock %}</title>
+</head>
+<body>
+
+    {# Creates the header for my website #}
+    <header>
+        <h1>
+            <a href="{% url 'shop:product_list' %}">
+                Clothing Store
+            </a>
+        </h1>
+
+        {# Shows the shopping cart information #}
+        <nav>
+            <p>
+                <strong>Shopping Cart:</strong>
+
+                {# Counts the items in the cart #}
+                {% with total_items=cart|length %}
+                    {% if total_items > 0 %}
+
+                        {# Shows the quantity and total price #}
+                        <a href="{% url 'cart:cart_detail' %}">
+                            {{ total_items }} item{{ total_items|pluralize }},
+                            ${{ cart.get_total_price }}
+                        </a>
+                    {% else %}
+
+                        {# Shows a message if the cart is empty #}
+                        Your cart is empty.
+                    {% endif %}
+                {% endwith %}
+            </p>
+        </nav>
+    </header>
+
+    <hr>
+
+    {# Displays the content for each page #}
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
