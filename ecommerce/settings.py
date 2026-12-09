@@ -102,6 +102,9 @@ USE_TZ = True
 # Location for CSS and JavaScript files
 STATIC_URL = "static/"
 
+# Tells Django where to find our static files
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
 # Sets the default type for database IDs
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

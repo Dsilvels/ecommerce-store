@@ -1,20 +1,23 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {# Sets the title of each page #}
-    <title>{% block title %}Clothing Store{% endblock %}</title>
+    <title>{% block title %}Pink on 8th Avenue {% endblock %}</title>
 </head>
 <body>
 
     {# Creates the header for my website #}
-    <header>
-        <h1>
+    <header class="site-header">
+       
+        <h1 class="store-name">
             <a href="{% url 'shop:product_list' %}">
-                Clothing Store
+                Pink on 8th Avenue
             </a>
         </h1>
+      
 
         {# Shows the shopping cart information #}
         <nav>

@@ -1,0 +1,220 @@
+
+/* Changes the overall appearance */
+body {
+    background-color: #fff5f8;
+    color: #30242a;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Styles the website header */
+.site-header {
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Styles the store name */
+.store-name {
+    color: #b34c78;
+    font-size: 40px;
+    font-family: Georgia, serif;
+    margin: 0;
+    text-align: center;
+}
+
+/* Changes the store name link */
+.store-name a {
+    color: #b34c78;
+    text-decoration: none;
+}
+
+/* Styles the paragraphs */
+p {
+    color: #30242a;
+}
+
+/* Styles the main headings */
+h1 {
+    color: #b34c78;
+}
+
+/* Styles the smaller headings */
+h2 {
+    color: #30242a;
+}
+
+/* Styles the shopping cart text */
+.site-header p {
+    color: #30242a;
+}
+
+/* Styles the website links */
+a {
+    color: #96345e;
+    text-decoration: none;
+}
+
+/* Changes links when the mouse is over them */
+a:hover {
+    text-decoration: underline;
+}
+
+/* Adds space around the page content */
+main {
+    max-width: 1300px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* Styles the buttons */
+button,
+input[type="submit"] {
+    background-color: #96345e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Changes the button when the mouse is over it */
+button:hover,
+input[type="submit"]:hover {
+    background-color: #752447;
+}
+
+/* Styles the horizontal line */
+hr {
+    border: none;
+    border-top: 1px solid #e8a5bc;
+    margin: 20px 0;
+}
+
+/* Arranges the categories in a horizontal line */
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Styles the category links */
+.category-list a {
+    display: inline-block;
+    background-color: #f5d5e2;
+    color: #96345e;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* Changes the category links when hovered over */
+.category-list a:hover {
+    background-color: #96345e;
+    color: white;
+    text-decoration: none;
+}
+
+/* Styles the product section heading */
+.section-title {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 30px 0;
+}
+
+/* Arranges the products into three columns */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Styles each individual product card */
+.product-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+/* Moves the card slightly when hovered over */
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Makes the product pictures the same size */
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background-color: #faf7f8;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Styles the product names */
+.product-name {
+    font-size: 18px;
+    margin: 15px 0 5px;
+}
+
+/* Changes the product name color */
+.product-name a {
+    color: #30242a;
+}
+
+/* Styles the product prices */
+.product-price {
+    color: #96345e;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* Styles the Shop Now buttons */
+.shop-button {
+    display: block;
+    background-color: #96345e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-top: auto;
+    font-weight: bold;
+}
+
+/* Changes the Shop Now button when hovered over */
+.shop-button:hover {
+    background-color: #752447;
+    text-decoration: none;
+}
+
+/* Changes the layout for tablets */
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Changes the layout for phones */
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .store-name {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 15px;
+    }
+}

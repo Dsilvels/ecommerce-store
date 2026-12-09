@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {# Sets the page title based on the category #}
@@ -14,7 +15,7 @@
 {# Shows the clothing categories #}
 <h2>Categories</h2>
 
-<ul>
+<ul class="category-list">
     <li>
         <a href="{% url 'shop:product_list' %}">
             All Products
@@ -33,8 +34,8 @@
 
 <hr>
 
-{# Shows the name of the selected category #}
-<h2>
+{# Shows the selected category #}
+<h2 class="section-title">
     {% if category %}
         {{ category.name }}
     {% else %}
@@ -42,27 +43,46 @@
     {% endif %}
 </h2>
 
-<ul>
+<ul class="product-grid">
+
     {# Goes through all the available products #}
     {% for product in products %}
-        <li>
-            {# Shows the product picture if it has one #}
+
+        <li class="product-card">
+
+            {# Shows the product picture #}
             {% if product.image %}
-                <img src="{{ product.image.url }}"
-                     alt="{{ product.name }}"
-                     width="100">
-                <br>
+                <a href="{{ product.get_absolute_url }}">
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}">
+                </a>
             {% endif %}
 
-            {# Shows the product name, link, and price #}
-            <a href="{{ product.get_absolute_url }}">
-                {{ product.name }}
+            {# Shows the product name #}
+            <h3 class="product-name">
+                <a href="{{ product.get_absolute_url }}">
+                    {{ product.name }}
+                </a>
+            </h3>
+
+            {# Shows the product price #}
+            <p class="product-price">
+                ${{ product.price }}
+            </p>
+
+            {# Takes the customer to the product page #}
+            <a class="shop-button"
+               href="{{ product.get_absolute_url }}">
+                Shop Now
             </a>
-            — ${{ product.price }}
+
         </li>
+
     {% empty %}
+
         {# Shows a message if there are no products #}
         <li>No products found in this category.</li>
+
     {% endfor %}
 </ul>
 
